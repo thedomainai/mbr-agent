@@ -1,0 +1,24 @@
+# Data Sources Template
+# 新規部門追加時にこのテンプレートをコピーして使用
+
+version: "1.0.0"
+
+data_sources:
+  # データソース定義例
+  # source_id:
+  #   spreadsheet_id: "SPREADSHEET_ID"
+  #   sheet_name: "シート名"
+  #   range: "A1:Z1000"
+  #   key_columns:
+  #     - "year_month"
+  #   column_types:
+  #     year_month: "date"
+  #     value: "float"
+  #   description: "データソースの説明"
+  #   budget_source:
+  #     spreadsheet_id: "SPREADSHEET_ID"
+  #     sheet_name: "予算シート名"
+  #     range: "A1:Z1000"
+  #     key_columns:
+  #       - "year_month"
+

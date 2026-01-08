@@ -1,0 +1,29 @@
+# Google認証設定テンプレート
+# このファイルをコピーして google_auth.yaml を作成し、実際の値を設定してください
+
+version: "1.0.0"
+
+# サービスアカウント認証情報
+service_account:
+  # サービスアカウントJSONファイルのパス（.gitignore対象）
+  key_file: "path/to/service_account.json"
+  
+  # または、環境変数から読み込む場合
+  # key_file: null
+  # credentials_json: ${GOOGLE_APPLICATION_CREDENTIALS_JSON}
+
+# スコープ
+scopes:
+  - "https://www.googleapis.com/auth/spreadsheets.readonly"
+  - "https://www.googleapis.com/auth/presentations"
+  - "https://www.googleapis.com/auth/chat.messages"
+  - "https://www.googleapis.com/auth/bigquery"
+
+# プロジェクトID
+project_id: "your-project-id"
+
+# BigQuery設定
+bigquery:
+  dataset_id: "mbr_logs"
+  location: "asia-northeast1"
+

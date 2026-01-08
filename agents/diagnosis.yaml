@@ -1,0 +1,27 @@
+# Diagnosis Agent設定
+
+name: "Diagnosis Agent"
+description: "予実差異を分析し、深掘りすべきKPIを特定する"
+
+inputs:
+  - semantic_layer: object  # ロジックツリー構造
+
+outputs:
+  - issue_kpis: array  # 論点KPIリスト
+
+skills:
+  - "skills/variance_analysis.md"
+
+tools:
+  - "tools/variance_calculator.py"
+
+config_files:
+  - "config/thresholds.yaml"
+
+instructions: |
+  1. 計算処理: 全KPIの予実差異を計算
+  2. 計算処理: 閾値ルールを適用（5%、80%ルール）
+  3. LLM判断: 深掘りの継続/停止を判断
+  4. LLM判断: 追加の分析観点を検討
+  5. 診断結果（論点KPIリスト）を次Phaseに渡す
+

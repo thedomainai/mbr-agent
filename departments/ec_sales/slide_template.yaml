@@ -1,0 +1,27 @@
+# EC営業チーム スライドテンプレート
+
+version: "1.0.0"
+
+template_id: "TEMPLATE_SLIDE_ID"  # Google SlideテンプレートID（実際のIDに置き換え）
+
+slides:
+  - id: "executive_summary"
+    title: "エグゼクティブサマリー"
+    layout: "title_and_body"
+    
+  - id: "kpi_overview"
+    title: "KPI概要"
+    layout: "title_and_body"
+    
+  - id: "variance_analysis"
+    title: "予実差異分析"
+    layout: "title_and_chart"
+    
+  - id: "root_cause"
+    title: "原因分析"
+    layout: "title_and_body"
+    
+  - id: "action_plan"
+    title: "打ち手"
+    layout: "title_and_body"
+

@@ -1,0 +1,47 @@
+# MBR自動化 Agentic AI - Orchestrator設定
+# ワークフロー定義（固定フロー）
+
+version: "1.0.0"
+
+workflow:
+  phases:
+    - id: "data_ingestion"
+      name: "Data Ingestion"
+      agent: "agents/data_ingestion.yaml"
+      description: "データ取得とSemantic Layerへの変換"
+      
+    - id: "diagnosis"
+      name: "Diagnosis"
+      agent: "agents/diagnosis.yaml"
+      description: "予実差異分析と深掘り判断"
+      
+    - id: "root_cause"
+      name: "Root Cause"
+      agent: "agents/root_cause.yaml"
+      description: "原因仮説生成と質問生成"
+      
+    - id: "action_planning"
+      name: "Action Planning"
+      agent: "agents/action_planning.yaml"
+      description: "打ち手策定と優先順位付け"
+      
+    - id: "slide_generation"
+      name: "Slide Generation"
+      agent: "agents/slide_generation.yaml"
+      description: "スライド生成とグラフ作成"
+      
+    - id: "quality_assurance"
+      name: "Quality Assurance"
+      agent: "agents/quality_assurance.yaml"
+      description: "品質検証と再生成ループ"
+      
+    - id: "output_logging"
+      name: "Output & Logging"
+      agent: null  # 直接実装
+      description: "出力とログ永続化"
+
+settings:
+  max_regeneration: 3
+  enable_hitl: true
+  dry_run: false
+

@@ -1,0 +1,35 @@
+# エスカレーションルール
+
+version: "1.0.0"
+
+rules:
+  - condition: "data_not_found"
+    phase: "data_ingestion"
+    action: "escalate"
+    message: "データが存在しない、またはアクセス不可です。"
+    
+  - condition: "kpi_structure_mismatch"
+    phase: "data_ingestion"
+    action: "escalate"
+    message: "KPI構造定義と実データの不整合が検出されました。"
+    
+  - condition: "insufficient_information"
+    phase: "root_cause"
+    action: "escalate"
+    message: "原因特定に必要な情報が根本的に不足しています。"
+    
+  - condition: "human_work_required"
+    phase: "action_planning"
+    action: "continue_with_notice"
+    message: "打ち手の実行に人間作業が必須です。処理は継続します。"
+    
+  - condition: "qa_failed_3_times"
+    phase: "quality_assurance"
+    action: "escalate"
+    message: "QA基準未達で再生成3回失敗しました。"
+    
+  - condition: "google_api_error"
+    phase: "all"
+    action: "escalate"
+    message: "Google API エラーが発生しました。"
+

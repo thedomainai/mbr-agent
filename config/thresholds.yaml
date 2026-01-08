@@ -1,0 +1,19 @@
+# 分析閾値設定
+
+version: "1.0.0"
+
+# 予実差異の閾値（%）
+variance_threshold_percent: 5.0
+
+# パレート則の閾値（%）
+pareto_threshold_percent: 80.0
+
+# 最大深掘り階層
+max_depth: 8
+
+# 深掘り停止条件
+stop_conditions:
+  - "子KPIがすべてraw typeになった場合"
+  - "予実差異が閾値未満の場合"
+  - "LLMが十分な深さと判断した場合"
+

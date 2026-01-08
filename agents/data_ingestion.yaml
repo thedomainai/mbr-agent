@@ -1,0 +1,30 @@
+# Data Ingestion Agent設定
+
+name: "Data Ingestion Agent"
+description: "分析に必要なデータを取得し、Semantic Layer（ロジックツリー）に変換する"
+
+inputs:
+  - department: string  # 対象部門
+  - year_month: string  # 対象年月
+
+outputs:
+  - semantic_layer: object  # ロジックツリー構造
+
+skills:
+  - "skills/data_source_selection.md"
+
+tools:
+  - "tools/spreadsheet_client.py"
+  - "tools/data_pipeline.py"
+
+config_files:
+  - "departments/{department}/kpi_structure.yaml"
+  - "departments/{department}/data_sources.yaml"
+
+instructions: |
+  1. 部門設定ファイルを読み込む
+  2. LLM判断: 必要なデータソースを特定する
+  3. 計算処理: Google Spreadsheetからデータを取得
+  4. 計算処理: 3層パイプラインで変換（Raw → Virtual → Semantic）
+  5. Semantic Layer（ロジックツリー）を次Phaseに渡す
+

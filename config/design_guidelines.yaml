@@ -1,0 +1,49 @@
+# デザインガイドライン
+
+version: "1.0.0"
+
+# グラフの色設定
+colors:
+  primary: "#1f77b4"
+  secondary: "#ff7f0e"
+  tertiary: "#2ca02c"
+  quaternary: "#d62728"
+  quinary: "#9467bd"
+  background: "#ffffff"
+  grid: "#e0e0e0"
+
+# フォント設定
+fonts:
+  title:
+    family: "Noto Sans JP"
+    size: 24
+    weight: "bold"
+  body:
+    family: "Noto Sans JP"
+    size: 14
+    weight: "normal"
+  label:
+    family: "Noto Sans JP"
+    size: 12
+    weight: "normal"
+
+# 凡例設定
+legend:
+  position: "right"
+  font_size: 12
+
+# グラフ設定
+charts:
+  bar:
+    width: 0.6
+    alpha: 0.8
+  line:
+    width: 2
+    marker: "o"
+    markersize: 6
+  waterfall:
+    positive_color: "#2ca02c"
+    negative_color: "#d62728"
+  area:
+    alpha: 0.5
+

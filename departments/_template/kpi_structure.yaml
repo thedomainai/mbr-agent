@@ -1,0 +1,53 @@
+# KPI Structure Template
+# 新規部門追加時にこのテンプレートをコピーして使用
+
+schema_version: "1.0.0"
+
+metadata:
+  department_id: "department_id"  # 部門識別子
+  department_name: "部門名"
+  last_updated: "2025-01-08T00:00:00+09:00"
+  updated_by: "admin"
+
+data_sources:
+  # データソース定義
+  # source_id:
+  #   spreadsheet_id: "SPREADSHEET_ID"
+  #   sheet_name: "シート名"
+  #   range: "A1:Z1000"
+  #   key_columns:
+  #     - "year_month"
+  #   column_types:
+  #     year_month: "date"
+  #   description: "データソースの説明"
+
+kpi_tree:
+  root:
+    id: "root_kpi"
+    name: "ルートKPI名"
+    unit: "単位"
+    type: "calculated"  # "calculated" | "raw"
+    formula: "child_kpi_1 + child_kpi_2"  # type: calculated の場合
+    # source:  # type: raw の場合
+    #   source_id: "data_source_id"
+    #   column: "カラム名"
+    #   aggregation: "sum"  # "sum" | "avg" | "max" | "min" | "last" | "first"
+    metadata:
+      description: "KPIの説明"
+      analysis_hints:
+        - "分析時の注目ポイント"
+      external_factors:
+        - "外部要因"
+      improvement_levers:
+        - "改善レバー"
+      depth: 0
+    children: []  # 子KPI定義
+
+analysis_rules:
+  variance_threshold_percent: 5.0
+  pareto_threshold_percent: 80.0
+  max_depth: 8
+  stop_conditions:
+    - "子KPIがすべてraw typeになった場合"
+    - "予実差異が閾値未満の場合"
+

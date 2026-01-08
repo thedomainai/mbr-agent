@@ -1,0 +1,280 @@
+# EC営業チーム KPI構造定義
+# ファイル: departments/ec_sales/kpi_structure.yaml
+
+schema_version: "1.0.0"
+
+metadata:
+  department_id: "ec_sales"
+  department_name: "EC営業チーム"
+  last_updated: "2025-01-08T00:00:00+09:00"
+  updated_by: "admin"
+
+data_sources:
+  sales_data:
+    spreadsheet_id: "1ABC123xyz..."
+    sheet_name: "月次売上"
+    range: "A1:Z1000"
+    key_columns:
+      - "year_month"
+      - "product_category"
+    column_types:
+      year_month: "date"
+      revenue_actual: "float"
+      revenue_budget: "float"
+      order_count: "integer"
+      unit_price: "float"
+    description: "EC事業の月次売上データ。商品カテゴリ別の売上・受注数を含む。"
+
+  marketing_data:
+    spreadsheet_id: "1DEF456abc..."
+    sheet_name: "広告実績"
+    range: "A1:M500"
+    key_columns:
+      - "year_month"
+      - "channel"
+    column_types:
+      year_month: "date"
+      ad_spend: "float"
+      impressions: "integer"
+      clicks: "integer"
+      conversions: "integer"
+    description: "広告チャネル別の月次実績データ。"
+
+  customer_data:
+    spreadsheet_id: "1GHI789def..."
+    sheet_name: "顧客分析"
+    range: "A1:P300"
+    key_columns:
+      - "year_month"
+      - "customer_segment"
+    column_types:
+      year_month: "date"
+      new_customers: "integer"
+      repeat_customers: "integer"
+      churn_rate: "float"
+    description: "顧客セグメント別の月次分析データ。"
+
+kpi_tree:
+  root:
+    id: "total_revenue"
+    name: "売上高"
+    unit: "円"
+    type: "calculated"
+    formula: "ec_revenue + marketplace_revenue"
+    metadata:
+      description: "EC事業全体の売上高。自社EC + マーケットプレイスの合計。"
+      analysis_hints:
+        - "季節性が強い（12月がピーク）"
+        - "新商品発売月は変動が大きい"
+      external_factors:
+        - "競合の価格動向"
+        - "為替レート（輸入商品）"
+      improvement_levers:
+        - "広告投資の最適化"
+        - "価格戦略の見直し"
+        - "新規顧客獲得施策"
+      depth: 0
+    
+    children:
+      - id: "ec_revenue"
+        name: "自社EC売上"
+        unit: "円"
+        type: "calculated"
+        formula: "order_count * average_order_value"
+        metadata:
+          description: "自社ECサイトでの売上高"
+          analysis_hints:
+            - "CVR改善が直接的なインパクト"
+          depth: 1
+        
+        children:
+          - id: "order_count"
+            name: "受注件数"
+            unit: "件"
+            type: "calculated"
+            formula: "sessions * conversion_rate"
+            metadata:
+              description: "月間の受注件数"
+              analysis_hints:
+                - "曜日別の変動を確認"
+              depth: 2
+            
+            children:
+              - id: "sessions"
+                name: "セッション数"
+                unit: "件"
+                type: "calculated"
+                formula: "organic_sessions + paid_sessions + direct_sessions"
+                metadata:
+                  description: "サイトへの訪問セッション数"
+                  depth: 3
+                
+                children:
+                  - id: "organic_sessions"
+                    name: "オーガニック流入"
+                    unit: "件"
+                    type: "raw"
+                    source:
+                      source_id: "marketing_data"
+                      column: "organic_sessions"
+                      aggregation: "sum"
+                    budget_source:
+                      source_id: "marketing_data"
+                      column: "organic_sessions_budget"
+                      aggregation: "sum"
+                    metadata:
+                      description: "検索エンジンからの自然流入"
+                      improvement_levers:
+                        - "SEO施策"
+                        - "コンテンツマーケティング"
+                      depth: 4
+                  
+                  - id: "paid_sessions"
+                    name: "広告流入"
+                    unit: "件"
+                    type: "calculated"
+                    formula: "ad_impressions * ctr"
+                    metadata:
+                      description: "有料広告からの流入"
+                      depth: 4
+                    
+                    children:
+                      - id: "ad_impressions"
+                        name: "広告表示回数"
+                        unit: "回"
+                        type: "raw"
+                        source:
+                          source_id: "marketing_data"
+                          column: "impressions"
+                          aggregation: "sum"
+                        metadata:
+                          description: "広告の表示回数"
+                          improvement_levers:
+                            - "広告予算の増額"
+                            - "ターゲティング拡大"
+                          depth: 5
+                      
+                      - id: "ctr"
+                        name: "クリック率"
+                        unit: "%"
+                        type: "calculated"
+                        formula: "clicks / ad_impressions * 100"
+                        metadata:
+                          description: "広告のクリック率"
+                          improvement_levers:
+                            - "広告クリエイティブ改善"
+                            - "広告文の最適化"
+                          depth: 5
+                        
+                        children:
+                          - id: "clicks"
+                            name: "クリック数"
+                            unit: "件"
+                            type: "raw"
+                            source:
+                              source_id: "marketing_data"
+                              column: "clicks"
+                              aggregation: "sum"
+                            metadata:
+                              description: "広告のクリック数"
+                              depth: 6
+                  
+                  - id: "direct_sessions"
+                    name: "ダイレクト流入"
+                    unit: "件"
+                    type: "raw"
+                    source:
+                      source_id: "marketing_data"
+                      column: "direct_sessions"
+                      aggregation: "sum"
+                    metadata:
+                      description: "直接アクセス・ブックマークからの流入"
+                      depth: 4
+              
+              - id: "conversion_rate"
+                name: "コンバージョン率"
+                unit: "%"
+                type: "calculated"
+                formula: "conversions / sessions * 100"
+                metadata:
+                  description: "訪問者のうち購入に至った割合"
+                  analysis_hints:
+                    - "デバイス別で大きく異なる"
+                    - "新規vs既存で傾向が違う"
+                  improvement_levers:
+                    - "UI/UX改善"
+                    - "カート離脱対策"
+                    - "決済方法の拡充"
+                  depth: 3
+                
+                children:
+                  - id: "conversions"
+                    name: "コンバージョン数"
+                    unit: "件"
+                    type: "raw"
+                    source:
+                      source_id: "marketing_data"
+                      column: "conversions"
+                      aggregation: "sum"
+                    metadata:
+                      depth: 4
+          
+          - id: "average_order_value"
+            name: "平均注文単価"
+            unit: "円"
+            type: "calculated"
+            formula: "total_order_amount / order_count"
+            metadata:
+              description: "1注文あたりの平均金額"
+              improvement_levers:
+                - "クロスセル・アップセル"
+                - "セット販売促進"
+                - "送料無料ラインの設定"
+              depth: 2
+            
+            children:
+              - id: "total_order_amount"
+                name: "注文金額合計"
+                unit: "円"
+                type: "raw"
+                source:
+                  source_id: "sales_data"
+                  column: "revenue_actual"
+                  aggregation: "sum"
+                budget_source:
+                  source_id: "sales_data"
+                  column: "revenue_budget"
+                  aggregation: "sum"
+                metadata:
+                  depth: 3
+      
+      - id: "marketplace_revenue"
+        name: "マーケットプレイス売上"
+        unit: "円"
+        type: "raw"
+        source:
+          source_id: "sales_data"
+          column: "marketplace_revenue"
+          aggregation: "sum"
+        budget_source:
+          source_id: "sales_data"
+          column: "marketplace_revenue_budget"
+          aggregation: "sum"
+        metadata:
+          description: "Amazon、楽天等のマーケットプレイス経由の売上"
+          analysis_hints:
+            - "手数料率の変動に注意"
+          improvement_levers:
+            - "出品商品の拡充"
+            - "レビュー獲得施策"
+          depth: 1
+
+analysis_rules:
+  variance_threshold_percent: 5.0
+  pareto_threshold_percent: 80.0
+  max_depth: 8
+  stop_conditions:
+    - "子KPIがすべてraw typeになった場合"
+    - "予実差異が閾値未満の場合"
+    - "LLMが十分な深さと判断した場合"
+

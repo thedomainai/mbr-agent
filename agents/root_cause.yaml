@@ -1,0 +1,30 @@
+# Root Cause Agent設定
+
+name: "Root Cause Agent"
+description: "論点KPIの未達原因を特定する"
+
+inputs:
+  - issue_kpis: array  # 論点KPIリスト
+
+outputs:
+  - root_causes: array  # 特定された原因リスト
+
+skills:
+  - "skills/cause_analysis.md"
+  - "skills/question_generation.md"
+
+tools:
+  - "tools/chat_client.py"
+
+instructions: |
+  1. LLM推論: 原因仮説を生成（戦術面・エグゼキューション面・外部環境要因）
+  2. LLM判断: 追加情報の必要性を判断
+  3. LLM生成: 質問を動的に生成（必要な場合のみ）
+  4. 外部連携: Google Chatで質問を送信
+  5. LLM解釈: 回答を統合・解釈
+  6. 特定された原因を次Phaseに渡す
+
+hitl:
+  enabled: true
+  timeout: 3600  # 1時間
+

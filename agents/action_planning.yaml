@@ -1,0 +1,21 @@
+# Action Planning Agent設定
+
+name: "Action Planning Agent"
+description: "原因に対する打ち手を策定し、優先順位をつける"
+
+inputs:
+  - root_causes: array  # 特定された原因リスト
+
+outputs:
+  - action_plans: array  # 打ち手リスト（優先順位付き）
+
+skills:
+  - "skills/impact_assessment.md"
+
+instructions: |
+  1. LLM推論: 打ち手候補を生成（創造的提案も許容）
+  2. LLM評価: 各打ち手を評価（インパクト × フィジビリティ）
+  3. LLM判断: 優先順位を決定
+  4. LLM生成: 実行計画を策定（What / Who / When / How）
+  5. 打ち手リスト（優先順位付き）を次Phaseに渡す
+

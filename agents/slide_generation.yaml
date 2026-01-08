@@ -1,0 +1,31 @@
+# Slide Generation Agent設定
+
+name: "Slide Generation Agent"
+description: "分析結果をGoogle Slideに出力する"
+
+inputs:
+  - issue_kpis: array  # 論点KPIリスト
+  - root_causes: array  # 原因リスト
+  - action_plans: array  # 打ち手リスト
+
+outputs:
+  - slide_id: string  # 生成されたスライドID
+
+skills:
+  - "skills/chart_generation.md"
+
+tools:
+  - "tools/slide_client.py"
+  - "tools/chart_generator.py"
+
+config_files:
+  - "departments/{department}/slide_template.yaml"
+  - "config/design_guidelines.yaml"
+
+instructions: |
+  1. 計算処理: テンプレートを読み込む
+  2. 計算処理: グラフを生成（6種類対応）
+  3. LLM生成: 説明文・サマリーを生成
+  4. 計算処理: テンプレートにデータを挿入
+  5. 生成されたスライドを次Phaseに渡す
+

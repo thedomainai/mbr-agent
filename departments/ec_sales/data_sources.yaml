@@ -1,0 +1,58 @@
+# EC営業チーム データソース定義
+
+version: "1.0.0"
+
+data_sources:
+  sales_data:
+    spreadsheet_id: "1ABC123xyz..."
+    sheet_name: "月次売上"
+    range: "A1:Z1000"
+    key_columns:
+      - "year_month"
+      - "product_category"
+    column_types:
+      year_month: "date"
+      revenue_actual: "float"
+      revenue_budget: "float"
+      order_count: "integer"
+      unit_price: "float"
+    description: "EC事業の月次売上データ。商品カテゴリ別の売上・受注数を含む。"
+    budget_source:
+      spreadsheet_id: "1ABC123xyz..."
+      sheet_name: "月次売上"
+      range: "A1:Z1000"
+      key_columns:
+        - "year_month"
+        - "product_category"
+
+  marketing_data:
+    spreadsheet_id: "1DEF456abc..."
+    sheet_name: "広告実績"
+    range: "A1:M500"
+    key_columns:
+      - "year_month"
+      - "channel"
+    column_types:
+      year_month: "date"
+      ad_spend: "float"
+      impressions: "integer"
+      clicks: "integer"
+      conversions: "integer"
+      organic_sessions: "integer"
+      direct_sessions: "integer"
+    description: "広告チャネル別の月次実績データ。"
+
+  customer_data:
+    spreadsheet_id: "1GHI789def..."
+    sheet_name: "顧客分析"
+    range: "A1:P300"
+    key_columns:
+      - "year_month"
+      - "customer_segment"
+    column_types:
+      year_month: "date"
+      new_customers: "integer"
+      repeat_customers: "integer"
+      churn_rate: "float"
+    description: "顧客セグメント別の月次分析データ。"
+
